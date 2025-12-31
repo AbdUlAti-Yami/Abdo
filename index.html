@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع بر الوالدين | البداية</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background:#000;
+    color:#e0e0e0;
+    overflow:hidden;
+}
+
+/* شاشة البداية */
+#intro-screen{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:opacity .8s ease, transform .8s ease;
+}
+
+#intro-screen.hide{
+    opacity:0;
+    transform:scale(1.1);
+    pointer-events:none;
+}
+
+#intro-screen img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:3px solid #00ffd5;
+    box-shadow:0 0 30px #00ffd5;
+    margin-bottom:15px;
+}
+
+#intro-screen h1{
+    font-size:3em;
+    color:#00ffd5;
+    margin:0;
+}
+
+#intro-screen h2{
+    font-size:2em;
+    color:#ffd700;
+    margin-top:8px;
+}
+
+#intro-screen button{
+    margin-top:35px;
+    padding:14px 30px;
+    font-size:18px;
+    font-weight:700;
+    background:#00ffd5;
+    color:#000;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    box-shadow:0 0 25px #00ffd5;
+}
+
+#intro-screen button:hover{
+    background:#ffd700;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro-screen">
+    <img src="me.png" alt="صورتي">
+    <h1>Computer Science</h1>
+    <h2>Engineer Abdel-Aati</h2>
+    <button onclick="goToProject()">ابدأ المشروع</button>
+</div>
+
+<script>
+function goToProject(){
+    const intro = document.getElementById("intro-screen");
+    intro.classList.add("hide");
+
+    // منع الرجوع للـ index
+    setTimeout(()=>{
+        window.location.replace("intro.html");
+    },800);
+}
+</script>
+
+</body>
+</html>
